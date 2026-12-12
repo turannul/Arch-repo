@@ -10,7 +10,7 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '0 9,21 * * *'
+    - cron: '0 21 * * *'
   workflow_dispatch:
     inputs:
       target:
@@ -21,65 +21,11 @@ on:
         options:
           - autodetect
           - all
-          - apple-t2-alsa-ucm-conf
-          - apple-t2-bridge-dkms
-          - bankstown
-          - bankstown-git
           - fruitjuice
           - fruitjuice-dkms
-          - hid_t2magicmouse-dkms
-          - kait2en-acpi-fixes
-          - kait2en-apps-meta
-          - kait2en-assets
-          - kait2en-audio-meta
-          - kait2en-gdm-theme
-          - kait2en-gpu-runtime-pm
-          - kait2en-gpu-runtime-pm-cachy
-          - kait2en-gpu-runtime-pm-t2
-          - kait2en-i915-runtime-pm
-          - kait2en-i915-runtime-pm-cachy
-          - kait2en-i915-runtime-pm-t2
-          - kait2en-modules-meta
-          - kait2en-plymouth-theme
-          - kait2en-thunderbolt-runtime-pm
-          - kait2en-thunderbolt-runtime-pm-cachy
-          - kait2en-thunderbolt-runtime-pm-t2
-          - kait2en-wireless-runtime-pm
-          - kait2en-wireless-runtime-pm-cachy
-          - kait2en-wireless-runtime-pm-t2
           - netmuxd-git
           - nirimation
           - react-drm
-          - t2-airshare
-          - t2-ave
-          - t2bdrm-dkms
-          - t2-debug
-          - t2-dfr-creator
-          - t2-dgpu-control
-          - t2-drop
-          - t2-dsp
-          - t2-fan-control
-          - t2-force-click
-          - t2gmux-dkms
-          - t2-hybrid-gpu-control
-          - t2-journal
-          - t2-kbd-backlight
-          - t2mfi_fastcharge-dkms
-          - t2-power-explorer
-          - t2-power-tune
-          - t2_precision_trackpad-dkms
-          - t2sbs-dkms
-          - t2sep-dkms
-          - t2-services
-          - t2-smc-control
-          - t2smc-dkms
-          - t2smp-dkms
-          - t2-touchbar
-          - t2touchbar-dkms
-          - t2-touchid
-          - t2_trackpad_actuator-dkms
-          - t2-truetone
-          - t2-zone-power
 
 concurrency:
   group: pipeline-${{ github.ref }}
@@ -169,6 +115,13 @@ jobs:
           ref: main
           fetch-depth: 0
 
+      - name: Checkout gh-pages
+        uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: gh-pages
+          fetch-depth: 1
+
       - name: Download
         if: needs.detect.outputs.packages != '[]'
         uses: actions/download-artifact@v7
@@ -176,6 +129,4 @@ jobs:
           path: artifacts
 
       - name: Prepare
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: bash .github/workflow_scripts/prepare_repo.sh

@@ -2,13 +2,12 @@
 set -e
 
 : "${GPG_PRIVATE_KEY:?GPG_PRIVATE_KEY required}"
-tok="${GH_TOKEN:?GH_TOKEN required}"
 keyid="${GPG_KEY_ID:?GPG_KEY_ID required}"
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 ws="$GITHUB_WORKSPACE"
 repo="${REPO_NAME:-turann-s-place}"
-remote="https://actions-user:${tok}@github.com/turannul/KaiT2en-Arch.git"
+pages="$ws/gh-pages"
 updated_pkgs=""
 synced_pkgs=()
 
@@ -18,35 +17,21 @@ install_tools() {
 
 setup_git() {
   trust_git_dirs
-  git config --global user.name "actions-user"
-  git config --global user.email "actions-user@users.noreply.github.com"
+  git config --global user.name "github-actions[bot]"
+  git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 }
 
-clone_pages() {
-  cd "$ws"
-  local out
-  if out=$(git clone --depth 1 --branch gh-pages "$remote" gh-pages 2>&1); then
-    cd gh-pages
-    return 0
-  fi
-  if git ls-remote --exit-code --heads "$remote" gh-pages >/dev/null 2>&1; then
-    echo "clone_pages: gh-pages exists but clone failed:" >&2
-    echo "$out" >&2
-    return 1
-  fi
-  echo "clone_pages: no gh-pages branch yet, creating it" >&2
-  git init --initial-branch=gh-pages gh-pages
-  git -C gh-pages remote add origin "$remote"
-  cd gh-pages
+enter_pages() {
+  cd "$pages" || { echo "gh-pages checkout missing at $pages (expected the workflow to check it out)" >&2; exit 1; }
 }
 
 sync_pkgs() {
-  mkdir --parents x86_64
-  [ -d ../artifacts ] || return 0
+  mkdir --parents "$pages/x86_64"
+  [ -d "$ws/artifacts" ] || return 0
   while IFS= read -r f; do
-    cp --verbose --target-directory=x86_64 "$f"
+    cp --verbose --target-directory="$pages/x86_64" "$f"
     synced_pkgs+=("$(basename "$f")")
-  done < <(find ../artifacts -name '*.pkg.tar.zst*')
+  done < <(find "$ws/artifacts" -name '*.pkg.tar.zst*')
 }
 
 prune_orphans() {
@@ -96,7 +81,7 @@ prune_pkgrels() {
     rel="${v##*-}"
     [ "$rel" = "${newest["$n|$pv"]}" ] && continue
     echo "prune-pkgrel: $n $pv-$rel superseded by $pv-${newest[$n|$pv]}"
-    rm --force --verbose "$f" "$f.sig"
+    rm --force --verbose "$f"
     drops=$((drops + 1))
   done
   echo "pruned $drops pkgrel-superseded archive(s)"
@@ -105,7 +90,7 @@ prune_pkgrels() {
 commit_push() {
   git diff --cached --quiet && { echo "No changes to commit on $2."; return; }
   git commit --message="$1"
-  git push --set-upstream origin "$2"
+  git push origin HEAD:"$2"
 }
 
 publish_pages() {
@@ -127,7 +112,7 @@ pkgrel_of_file() {
 
 sync_pkgbuilds() {
   local p n dir cur new art bver brel
-  [ -d artifacts ] || return 0
+  [ -d "$ws/artifacts" ] || return 0
   while IFS= read -r p; do
     n=$(pkgname_of "$(dirname "$p")")
     dir=$(find_pkg_dir "$n") || { echo "sync_pkgbuilds: no local dir for $n" >&2; return 1; }
@@ -156,8 +141,8 @@ sync_pkgbuilds() {
         sed -i "s/^pkgrel=.*/pkgrel=$brel/" "$dir/PKGBUILD"
       fi
     fi
-  done < <(find artifacts -name PKGBUILD)
-  rm --recursive --force artifacts
+  done < <(find "$ws/artifacts" -name PKGBUILD)
+  rm --recursive --force "$ws/artifacts"
 }
 
 pkgfile_name() {
@@ -209,7 +194,7 @@ emit_installed() {
 gen_installed_files() {
   : > installed_files.txt
   local pkg n
-  for pkg in $(latest_archives gh-pages/x86_64/*.pkg.tar.zst | sort); do
+  for pkg in $(latest_archives "$pages"/x86_64/*.pkg.tar.zst | sort); do
     n=$(pkgfile_name "$pkg")
     emit_installed "$n" "$pkg"
   done
@@ -218,8 +203,8 @@ gen_installed_files() {
 commit_main() {
   local what="${updated_pkgs:+$updated_pkgs updated.}"
   local -a pkgbuilds=()
+  cd "$ws"
   mapfile -t pkgbuilds < <(all_pkgs | sed 's|$|/PKGBUILD|')
-  git remote set-url origin "$remote"
   git add installed_files.txt "${pkgbuilds[@]}"
   commit_push "chore: ${what:-update installed_files.txt} [skip ci]" main
 }
@@ -228,7 +213,7 @@ prepare_repo() {
   step install_tools
   step setup_git
   step import_key
-  step clone_pages
+  step enter_pages
   step sync_pkgs
   step prune_orphans
   step prune_pkgrels

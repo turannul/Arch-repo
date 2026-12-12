@@ -59,8 +59,8 @@ run_makepkg_nobuild() {
     rm -f "$out"
     return 0
   fi
-  echo "   --- makepkg failed, output tail ---" >&2
-  tail -n 25 "$out" | sed 's/^/   | /' >&2
+  echo "   --- start makepkg output ---" >&2
+  tail -n 500 "$out" | sed 's/^/   | /' >&2
   echo "   --- end makepkg output ---" >&2
   rm -f "$out"
   return 1

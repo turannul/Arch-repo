@@ -52,7 +52,7 @@ setup_chaotic_repo() {
 }
 
 setup_my_repo() {
-  add_repo turann-s-place https://turannul.github.io/KaiT2en-Arch/x86_64
+  add_repo turann-s-place https://turannul.github.io/Arch-repo/x86_64
 }
 
 sync_pacman() {
