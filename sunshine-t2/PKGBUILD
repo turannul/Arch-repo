@@ -101,8 +101,7 @@ build() {
     -D SUNSHINE_PUBLISHER_WEBSITE='https://app.lizardbyte.dev' \
     -D SUNSHINE_PUBLISHER_ISSUE_URL='https://github.com/deqrocks/Sunshine/issues'
 
-  appstreamcli validate --no-net "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
-  appstream-util validate "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
+  appstream-util validate --nonet "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
   desktop-file-validate "$srcdir/build/dev.lizardbyte.app.Sunshine.desktop"
   desktop-file-validate "$srcdir/build/dev.lizardbyte.app.Sunshine.terminal.desktop"
 
