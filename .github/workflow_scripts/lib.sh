@@ -55,6 +55,10 @@ setup_my_repo() {
   add_repo turann-s-place https://turannul.github.io/Arch-repo/x86_64
 }
 
+setup_kait2en_repo() {
+  add_repo kait2en-arch https://kait2en.org/KaiT2en-Arch/x86_64
+}
+
 sync_pacman() {
   pacman --files --refresh --noconfirm
   pacman --sync --refresh --noconfirm
@@ -62,6 +66,7 @@ sync_pacman() {
 
 setup_repos() {
   setup_my_repo
+  setup_kait2en_repo
   sync_pacman
 }
 
