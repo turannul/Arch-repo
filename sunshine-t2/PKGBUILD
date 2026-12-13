@@ -47,12 +47,11 @@ depends=(
 makedepends=(
   'appstream'
   'appstream-glib'
+  'base-devel'
   'boost'
   'cmake'
   'desktop-file-utils'
   'git'
-  'make'
-  'mesa'
   'ninja'
   'nodejs'
   'npm'
@@ -102,11 +101,7 @@ build() {
     -D SUNSHINE_PUBLISHER_WEBSITE='https://app.lizardbyte.dev' \
     -D SUNSHINE_PUBLISHER_ISSUE_URL='https://github.com/deqrocks/Sunshine/issues'
 
-  if [ -z "${GITHUB_ACTIONS:-}" ]; then
-    appstreamcli validate --no-net "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
-  else
-    appstreamcli validate "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
-  fi
+  appstreamcli validate --no-net "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
   appstream-util validate "$srcdir/build/dev.lizardbyte.app.Sunshine.metainfo.xml"
   desktop-file-validate "$srcdir/build/dev.lizardbyte.app.Sunshine.desktop"
   desktop-file-validate "$srcdir/build/dev.lizardbyte.app.Sunshine.terminal.desktop"
