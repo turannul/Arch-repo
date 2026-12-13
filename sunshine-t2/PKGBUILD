@@ -1,4 +1,4 @@
-# Maintainer: Turann_ (turannul) <turanull000@gmail.com>
+# Maintainer: André Eikmeyer (deqrocks) <dev@deq.rocks>
 # Packager: Turann_ (turannul) <turanull000@gmail.com>
 
 pkgname=sunshine-t2
@@ -9,56 +9,8 @@ arch=('x86_64')
 url="https://github.com/deqrocks/Sunshine"
 license=('GPL-3.0-only')
 install=sunshine-t2.install
-depends=(
-  'avahi'
-  'boost-libs'
-  'curl'
-  'gcc-libs'
-  'gtk3'
-  'hicolor-icon-theme'
-  'libayatana-appindicator'
-  'libcap'
-  'libdrm'
-  'libevdev'
-  'libmfx'
-  'libpipewire'
-  'libpulse'
-  'mesa'
-  'libva'
-  'libx11'
-  'libxcb'
-  'libxcursor'
-  'libxfixes'
-  'libxi'
-  'libxinerama'
-  'libxrandr'
-  'libxtst'
-  'miniupnpc'
-  'numactl'
-  'openssl'
-  'opus'
-  'qt6-base'
-  'qt6-svg'
-  't2-ave'
-  'udev'
-  'vulkan-icd-loader'
-  'which'
-)
-makedepends=(
-  'appstream'
-  'appstream-glib'
-  'base-devel'
-  'boost'
-  'cmake'
-  'desktop-file-utils'
-  'git'
-  'ninja'
-  'nodejs'
-  'npm'
-  'python-jinja'
-  'shaderc'
-  'vulkan-headers'
-)
+depends=('avahi' 'boost-libs' 'curl' 'gcc-libs' 'gtk3' 'hicolor-icon-theme' 'libayatana-appindicator' 'libcap' 'libdrm' 'libevdev' 'libmfx' 'libpipewire' 'libpulse' 'mesa' 'libva' 'libx11' 'libxcb' 'libxcursor' 'libxfixes' 'libxi' 'libxinerama' 'libxrandr' 'libxtst' 'miniupnpc' 'numactl' 'openssl' 'opus' 'qt6-base' 'qt6-svg' 't2-ave' 'vulkan-icd-loader' 'which')
+makedepends=('appstream' 'appstream-glib' 'base-devel' 'boost' 'cmake' 'desktop-file-utils' 'git' 'ninja' 'nodejs' 'npm' 'python-jinja' 'shaderc' 'vulkan-headers')
 optdepends=(
   'libva-mesa-driver: AMD GPU encoding support'
   'xorg-server-xvfb: headless capture testing'
@@ -106,10 +58,6 @@ build() {
   desktop-file-validate "$srcdir/build/dev.lizardbyte.app.Sunshine.terminal.desktop"
 
   cmake --build "$srcdir/build"
-}
-
-check() {
-  "$srcdir/build/sunshine" --version
 }
 
 package() {

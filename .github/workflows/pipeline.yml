@@ -23,9 +23,12 @@ on:
           - all
           - fruitjuice
           - fruitjuice-dkms
+          - handbrake-t2
           - netmuxd-git
           - nirimation
           - react-drm
+          - sunshine-t2
+          - t2-sidecar
 
 concurrency:
   group: pipeline-${{ github.ref }}
