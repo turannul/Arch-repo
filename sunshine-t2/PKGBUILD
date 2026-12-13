@@ -2,7 +2,7 @@
 # Packager: Turann_ (turannul) <turanull000@gmail.com>
 
 pkgname=sunshine-t2
-pkgver=0.r0.g0000000
+pkgver=0.r3777.g0737eec
 pkgrel=1
 pkgdesc="Self-hosted game stream host for Moonlight, with T2 AVE (V4L2) encoder support"
 arch=('x86_64')
