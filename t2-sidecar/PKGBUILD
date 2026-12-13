@@ -2,7 +2,7 @@
 # Packager: Turann_ (turannul) <turanull000@gmail.com>
 
 pkgname=t2-sidecar
-pkgver=0.r0.g0000000
+pkgver=0.r3.g6915384
 pkgrel=1
 pkgdesc="Sidecar-style virtual display for T2 Macs driven by Sunshine (GNOME Mutter ScreenCast)"
 arch=('any')

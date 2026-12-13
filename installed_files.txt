@@ -2688,3 +2688,11 @@ usr/share/sunshine/web/images/sunshine.ico
 usr/share/sunshine/web/index.html
 usr/share/sunshine/web/sunshine-esm-stats.json
 
+# t2-sidecar
+usr/bin/t2-sidecar
+usr/lib/systemd/user/t2-sidecar-sunshine.service
+usr/lib/systemd/user/t2-sidecar.service
+usr/lib/t2-sidecar/t2-sidecar-display
+usr/share/doc/t2-sidecar/README.md
+usr/share/licenses/t2-sidecar/LICENSE
+
