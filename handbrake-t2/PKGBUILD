@@ -26,7 +26,7 @@ _commondeps=(
   numactl
   bzip2
   xz
-  zlib-ng-compat
+  zlib
 )
 _guideps=(
   gst-plugins-base
@@ -42,19 +42,15 @@ depends=(
   t2-ave
 )
 makedepends=(
+  base-devel
   git
-  intltool
   python
   nasm
   tar
   cmake
   meson
   ninja
-  autoconf
-  automake
-  libtool
   cargo-c
-  rust
   ${_commondeps[@]}
   ${_guideps[@]}
 )
