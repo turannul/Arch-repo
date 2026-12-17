@@ -26,6 +26,7 @@ on:
           - netmuxd-git
           - nirimation
           - react-drm
+          - anisette-rs-git
 
 concurrency:
   group: pipeline-${{ github.ref }}

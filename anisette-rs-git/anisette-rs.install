@@ -1,0 +1,29 @@
+post_install() {
+    cat <<'EOF'
+==> anisette-rs-git installed. The service is NOT provisioned and will not start yet.
+
+    One-time setup:
+
+      anisette-rs-setup
+
+    This generates a synthetic Windows hardware identity, fetches Apple's
+    root cert, provisions against Apple, and enables/starts the user unit.
+    Then point icloudpd-rs at it:
+
+        export ICP_ANISETTE_URL=http://127.0.0.1:6970
+
+    Until setup is run, the unit stays inactive.
+EOF
+}
+
+post_upgrade() {
+    echo "==> anisette-rs-git upgraded; restart the user service: systemctl --user restart anisette-rs"
+}
+
+post_remove() {
+    cat <<'EOF'
+==> anisette-rs-git removed. Per-user state under ~/.local/share/anisette-rs
+    is NOT deleted (it holds your provisioned Apple device identity).
+    Remove it yourself if you want it gone.
+EOF
+}

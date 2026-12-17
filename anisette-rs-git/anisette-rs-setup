@@ -1,0 +1,62 @@
+#!/bin/bash
+set -euo pipefail
+
+port="${1:-6970}"
+state="${XDG_DATA_HOME:-$HOME/.local/share}/anisette-rs"
+hw="$state/windows-hardware.json"
+cer="$state/AppleIncRootCertificate.cer"
+
+mkdir -p "$state"
+chmod 700 "$state"
+
+if [[ ! -f "$hw" ]]; then
+  echo "==> generating synthetic Windows hardware identity: $hw"
+  mac_hex=$(od -An -N6 -tx1 /dev/urandom | tr -d ' \n')
+  first=$(printf '%s' "${mac_hex:0:2}")
+  first=$(printf '%02x' $(( (0x$first | 0x02) & 0xfe )))
+  mac_json=$(printf '%s,%s,%s,%s,%s,%s' "$first" "${mac_hex:2:2}" "${mac_hex:4:2}" "${mac_hex:6:2}" "${mac_hex:8:2}" "${mac_hex:10:2}" | tr ',' '\n' | awk '{printf "%d,", strtonum("0x" $1)}' | sed 's/,$//')
+  volume=$(od -An -N4 -tu4 /dev/urandom | tr -d ' \n')
+  product_id=$(printf '00330-80000-00000-AAOEM' | od -An -v -tu1 | awk '{for(i=1;i<=NF;i++) printf "%d,", $i}' | sed 's/,$//')
+  processor=$(printf 'Intel(R) Core(TM) i7-8565U CPU @ 1.80GHz' | od -An -v -tu1 | awk '{for(i=1;i<=NF;i++) printf "%d,", $i}' | sed 's/,$//')
+  bios=$(printf 'American Megatrends Inc. - 1.20.0' | od -An -v -tu1 | awk '{for(i=1;i<=NF;i++) printf "%d,", $i}' | sed 's/,$//')
+  computer="DESKTOP-$(od -An -N12 -tx1 /dev/urandom | tr -d ' \n' | tr 'a-f' 'A-F' | tr -dc 'A-Z0-9' | head -c 7)"
+  guid=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n' | sed -E 's/^(.{8})(.{4})(.{4})(.{4})(.{12})$/\1-\2-\3-\4-\5/' | tr '[:lower:]' '[:upper:]')
+  cat > "$hw" <<JSON
+{
+  "mac_address": [$mac_json],
+  "volume_serial": $volume,
+  "product_id": [$product_id],
+  "processor_name": [$processor],
+  "bios_version": [$bios],
+  "computer_name": "$computer",
+  "hardware_profile_guid": "{$guid}"
+}
+JSON
+  chmod 600 "$hw"
+else
+  echo "==> reusing existing hardware identity: $hw"
+fi
+
+if [[ ! -f "$cer" ]]; then
+  echo "==> fetching Apple root certificate"
+  curl -fsSL -o "$cer" https://www.apple.com/appleca/AppleIncRootCertificate.cer
+  chmod 600 "$cer"
+fi
+
+echo "==> provisioning (contacts Apple)"
+anisette-rs --state-dir "$state" provision --hardware "$hw" --apple-root "$cer"
+
+echo "==> enabling and starting user service"
+systemctl --user daemon-reload
+systemctl --user enable --now anisette-rs.service
+
+cat <<EOF
+
+Done. The service is enabled for your user session and listens on
+127.0.0.1:${port}. Point icloudpd-rs at it:
+
+    export ICP_ANISETTE_URL=http://127.0.0.1:${port}
+
+Note: port is set in anisette-rs.service; change it there and reload
+if ${port} is taken.
+EOF

@@ -1,0 +1,27 @@
+pkgbase = anisette-rs-git
+	pkgdesc = Apple anisette ADI provisioning and anisette headers (native Rust, no macOS/iOS libraries)
+	pkgver = 0.1.0.r2.ga7f7cea
+	pkgrel = 1
+	url = https://github.com/Sank6/anisette-rs
+	install = anisette-rs.install
+	arch = x86_64
+	license = MIT
+	makedepends = cargo
+	makedepends = git
+	depends = gcc-libs
+	optdepends = icloudpd-rs: iCloud Photos downloader that consumes anisette-rs
+	provides = anisette-rs
+	conflicts = anisette-rs
+	conflicts = anisette-v3-server
+	replaces = anisette-v3-server
+	options = !lto
+	source = anisette-rs-git::git+https://github.com/Sank6/anisette-rs.git
+	source = anisette-rs.service
+	source = anisette-rs.install
+	source = anisette-rs-setup
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+	sha256sums = SKIP
+
+pkgname = anisette-rs-git

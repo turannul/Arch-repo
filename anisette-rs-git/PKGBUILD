@@ -1,0 +1,56 @@
+pkgname=anisette-rs-git
+pkgver=0.1.0.r2.ga7f7cea
+pkgrel=1
+pkgdesc='Apple anisette ADI provisioning and anisette headers'
+arch=('x86_64')
+url="https://github.com/Sank6/anisette-rs"
+license=('MIT')
+depends=('gcc-libs')
+makedepends=('cargo' 'git')
+provides=('anisette-rs')
+conflicts=('anisette-rs' 'anisette-v3-server')
+replaces=("anisette-v3-server")
+options=('!lto')
+install=anisette-rs.install
+source=("$pkgname::git+$url.git"
+        'anisette-rs.service'
+        'anisette-rs-setup')
+sha256sums=('SKIP'
+            '4244e846092ca0a22a11634542121a803bee2e7cb5183cdfae64f7f639d12340'
+            '74859ac961dcb03e3e6bcd53c73043386c09b247f80328f2b1cbf7329af443fc')
+
+pkgver() {
+  cd "$srcdir/$pkgname"
+  local ver count rev
+  ver=$(awk -F'"' '/^version = /{print $2; exit}' Cargo.toml)
+  count=$(git rev-list --count HEAD)
+  rev=$(git rev-parse --short=7 HEAD)
+  printf '%s.r%s.g%s' "${ver:?}" "$count" "$rev"
+}
+
+prepare() {
+  cd "$srcdir/$pkgname"
+  cargo fetch --locked --target "$(rustc -vV | sed -n 's/^host: //p')"
+}
+
+build() {
+  cd "$srcdir/$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo build --frozen --release --all-targets
+}
+
+check() {
+  cd "$srcdir/$pkgname"
+  export RUSTUP_TOOLCHAIN=stable
+  cargo test --frozen --release
+}
+
+package() {
+  cd "$srcdir/$pkgname"
+  install -Dm755 "target/release/anisette-rs" "$pkgdir/usr/bin/anisette-rs"
+  install -Dm755 "$srcdir/anisette-rs-setup" "$pkgdir/usr/bin/anisette-rs-setup"
+  install -Dm644 "$srcdir/anisette-rs.service" "$pkgdir/usr/lib/systemd/user/anisette-rs.service"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+  install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
+  install -Dm644 ARCHITECTURE.md "$pkgdir/usr/share/doc/$pkgname/ARCHITECTURE.md"
+}

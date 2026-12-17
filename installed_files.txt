@@ -1,3 +1,11 @@
+# anisette-rs-git
+usr/bin/anisette-rs
+usr/bin/anisette-rs-setup
+usr/lib/systemd/user/anisette-rs.service
+usr/share/doc/anisette-rs-git/ARCHITECTURE.md
+usr/share/doc/anisette-rs-git/README.md
+usr/share/licenses/anisette-rs-git/LICENSE
+
 # fruitjuice
 usr/bin/fruitjuiced
 usr/lib/systemd/user/fruitjuiced.service

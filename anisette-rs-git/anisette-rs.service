@@ -1,0 +1,15 @@
+[Unit]
+Description=Apple anisette provider
+Documentation=https://github.com/Sank6/anisette-rs
+ConditionPathExists=%h/.local/share/anisette-rs/device.json
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/anisette-rs serve --host 127.0.0.1 --port 6970
+Restart=on-failure
+RestartSec=300
+NoNewPrivileges=yes
+ProtectSystem=strict
+
+[Install]
+WantedBy=graphical-session.target
