@@ -1,11 +1,11 @@
 pkgname=anisette-rs-git
 pkgver=0.1.0.r2.ga7f7cea
-pkgrel=1
+pkgrel=2
 pkgdesc='Apple anisette ADI provisioning and anisette headers'
 arch=('x86_64')
 url="https://github.com/Sank6/anisette-rs"
 license=('MIT')
-depends=('gcc-libs')
+depends=('libgcc')
 makedepends=('cargo' 'git')
 provides=('anisette-rs')
 conflicts=('anisette-rs' 'anisette-v3-server')
