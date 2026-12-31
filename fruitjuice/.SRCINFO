@@ -1,0 +1,17 @@
+pkgbase = fruitjuice
+	pkgdesc = iDevice battery bridge
+	pkgver = 2.3.1.r5.a6248d3
+	pkgrel = 1
+	url = https://github.com/turannul/fruitjuice
+	arch = any
+	license = GPL-2.0-only
+	makedepends = cargo
+	makedepends = git
+	depends = netmuxd
+	depends = fruitjuice-dkms
+	conflicts = fruitjuice-git
+	options = !buildflags
+	source = git+https://github.com/turannul/fruitjuice.git
+	sha256sums = SKIP
+
+pkgname = fruitjuice

@@ -1,0 +1,13 @@
+pkgbase = nirimation
+	pkgdesc = Animations for the Niri Wayland compositor
+	pkgver = 1.0.0
+	pkgrel = 1
+	url = https://github.com/XansiVA/nirimation
+	arch = any
+	license = MIT
+	depends = python>=3.11
+	depends = niri
+	source = nirimation::git+https://github.com/XansiVA/nirimation.git
+	sha256sums = SKIP
+
+pkgname = nirimation

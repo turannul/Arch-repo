@@ -1,0 +1,17 @@
+pkgbase = fruitjuice-dkms
+	pkgdesc = iDevice battery module
+	pkgver = 2.3.3.r2.d250048
+	pkgrel = 1
+	url = https://github.com/turannul/fruitjuice
+	arch = any
+	license = GPL-2.0-only
+	makedepends = git
+	depends = dkms
+	optdepends = linux-cachyos-headers: build modules against the Cachy kernel
+	optdepends = linux-headers: build modules against the Arch kernel
+	optdepends = linux-t2-headers: build modules against the T2 kernel
+	conflicts = fruitjuice-dkms-git
+	source = git+https://github.com/turannul/fruitjuice.git
+	sha256sums = SKIP
+
+pkgname = fruitjuice-dkms
