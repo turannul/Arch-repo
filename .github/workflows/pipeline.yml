@@ -10,23 +10,23 @@ on:
   pull_request:
     branches: [ main ]
   schedule:
-    - cron: '0 21 * * *'
+    - cron: '0 9,21 * * *'
   workflow_dispatch:
     inputs:
       target:
-        description: 'Package to build ("autodetect" = full version sweep)'
+        description: 'Select which package to build'
         required: false
         default: 'autodetect'
         type: choice
         options:
           - autodetect
           - all
+          - anisette-rs-git
           - fruitjuice
           - fruitjuice-dkms
           - netmuxd-git
           - nirimation
           - react-drm
-          - anisette-rs-git
 
 concurrency:
   group: pipeline-${{ github.ref }}
@@ -39,6 +39,7 @@ env:
   GPG_PRIVATE_KEY: ${{ secrets.key }}
   GPG_KEY_ID: "98B860D8676E4DEEF322A979DC967DFB72E7D920"
   REPO_NAME: "turann-s-place"
+  KEEP_PKG: "5"
 
 jobs:
   detect:
@@ -95,6 +96,8 @@ jobs:
             ${{ matrix.package.dir }}/*.pkg.tar.zst
             ${{ matrix.package.dir }}/*.pkg.tar.zst.sig
             ${{ matrix.package.dir }}/PKGBUILD
+            ${{ matrix.package.dir }}/.SRCINFO
+          include-hidden-files: true
           if-no-files-found: error
 
   prepare_repo:
